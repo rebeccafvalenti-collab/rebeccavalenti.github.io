@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sopot2222</title>
+    <style>
+        body {
+            background: rgb(63,155,251);
+            background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .item img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .titolo {
+            font-family: "Arial", sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        
+        #box {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .w3-modal-content {
+            border: solid 1px white;
+            margin: auto;
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            background-color: #fefefe;
+            padding: 3px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            align-items: center;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: auto;
+            align-items: center;
+        }
+        
+        #box p {
+            margin-bottom: 10px;
+        }
+        
+        .w3-button {
+            background-color: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .w3-button:hover {
+            color: #ccc;
+        }
+        
+        .info {
+            color: black;
+            font-family: sans-serif;
+            height: auto;
+            display: flex;
+            flex-wrap: wrap;
+            font-family: ui-rounded;
+        }
+        
+        .polaroid-frame {
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #fff;
+            max-width: 350px;
+        }
+    </style>
+</head>
+<body>
+    <div class="titolo">
+        <h1>Alla scoperta di Sopot</h1>
+    </div>
+    <div class="container">
+        <!-- Elementi .item generati dinamicamente -->
+    </div>
+    <div id="box" onclick="closeModal()">
+        <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+        <div class="w3-modal-content">
+            <img id="image" class="modal-image" src="" alt="">
+        </div>
+    </div>
+    <script>
+        const imgFolder = './img_sopot/';
+        const files = ['img1.jpg.jpg', 'img2.jpg.jpg', 'img3.jpg.jpg', 'img4.jpg.jpg', 'img5.jpg.jpg', 'img6.jpg.jpg', 'img7.jpg.jpg','img8.jpg.jpg'];
+
+        function createItem(file) {
+            const item = document.createElement('div');
+            item.className = 'item';
+            const polaroidFrame = document.createElement('div');
+            polaroidFrame.className = 'polaroid-frame';
+            const img = document.createElement('img');
+            img.src = imgFolder + file;
+            img.alt = '';
+            img.addEventListener('click', function() {
+        var modal = document.getElementById("box");
+        var modalImg = document.getElementById("image");
+        modal.style.display = "block";
+        modalImg.src = this.src;
+    });
+            polaroidFrame.appendChild(img);
+            const info = document.createElement('div');
+            info.className = 'info';
+            info.textContent = 'Sopot,Polonia 26/06/2022';
+            polaroidFrame.appendChild(info);
+            item.appendChild(polaroidFrame);
+            return item;
+        }
+
+        function onClick(element) {
+            var modal = document.getElementById("box");
+            var modalImg = document.getElementById("image");
+            modal.style.display = "block";
+            modalImg.src = element.src;
+        }
+
+        function closeModal() {
+            document.getElementById("box").style.display = "none";
+        }
+
+        const container = document.querySelector('.container');
+        files.forEach((file) => {
+            const item = createItem(file);
+            container.appendChild(item);
+        });
+    </script>
+</body>
+</html>

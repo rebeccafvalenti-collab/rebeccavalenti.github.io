@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collage di Immagini</title>
+    <style>
+        body {
+            background: rgb(63,155,251);
+            background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .collage img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .titolo {
+            font-family: "Arial", sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="titolo">
+        <h1>Collage di Immagini</h1>
+    </div>
+    <div class="collage">
+        <img src="./img_sopot/img1.jpg.jpg" alt="Immagine 1">
+        <img src="./img_sopot/img2.jpg.jpg" alt="Immagine 2">
+        <img src="./img_sopot/img3.jpg.jpg" alt="Immagine 3">
+        <img src="./img_sopot/img4.jpg.jpg" alt="Immagine 4">
+        <img src="./img_sopot/img5.jpg.jpg" alt="Immagine 5">
+        <img src="./img_sopot/img6.jpg.jpg" alt="Immagine 6">
+        <img src="./img_sopot/img7.jpg.jpg" alt="Immagine 7">
+    </div>
+</body>
+</html>

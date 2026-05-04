@@ -1,0 +1,352 @@
+body {
+    font-family: cursive;
+    background-color: rgb(62, 154, 229);
+    display: flex;/*per rendere tutto piu*/
+    flex-direction: column;
+
+
+}
+
+header {
+    background: rgba(255, 255, 255, 0.856);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+    color: #ff2e2e;
+    font-size: xx-large;
+    font-weight: bolder;
+}
+
+
+
+.burger {/*la x*/
+    display: block;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.burger div {/*linee del burger*/
+    width: 25px;
+    height: 3px;
+    background-color: #ff2e2e;
+    margin: 5px;
+}
+
+/*transizione tra tre linee in una croce*/
+.burger.active div:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.burger.active div:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active div:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/*visualizzazione della navbar*/
+.burger.active+.navbar {
+    display: flex;
+}
+
+.navbar {
+    display: none;/*non si visualizza*/
+    align-items: center;/*allinia gli elementi al centro*/
+    font-size: larger;
+    font-weight: 500;
+}
+
+.navbar a {
+    text-decoration: none;/*non sono sottolineati*/
+    color: #ff2e2e;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    display: block;
+}
+
+h2 { /*titoli modali*/
+    color: #ff2e2e;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.cards {/*div che contiene le card expericenc*/
+    display: flex; 
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    margin: 0 auto;/*per centrare il contenitore*/
+    
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    max-width: 250px;
+    text-align: center;
+    font-size: large;
+}
+
+.card:hover {
+    transform: translateY(-10px);/*sollevamento quando si muove*/
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.card h3 {/*titolo card experence*/
+    color: #ff2e2e;
+    margin-bottom: 10px;
+}
+
+
+.skills .skill-bar,
+.languages .language-bar { /*sezioni generale*/
+    background: #ddd;
+    border-radius: 20px;
+    margin: 10px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.skills .skill-bar span,
+.languages .language-bar span { /*ogni elemento*/
+    display: block;
+    height: 30px;
+    line-height: 30px;
+    color: #fff;
+    text-align: right;
+    padding-right: 10px;
+    box-sizing: border-box;
+    background: #ff2e2e;
+    width: 0;
+    animation: fillBar 2s forwards;
+}
+
+@keyframes fillBar {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: var(--skill-level);
+    }
+}
+
+footer {
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    position: fixed;/*non è condizionato dallo scrool*/
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+footer div {/*testo footer*/
+    margin: 0;
+    color: #ff2e2e;
+    text-align: center;
+}
+
+.modal {/*div generale per ogni contenuto modale*/
+    display: none;
+    position: fixed;/*non è condizionato dallo scrool*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    margin-bottom: 50px;
+}
+
+.modal-content { /*contenuto dei modali*/
+    max-height: 80vh;
+    overflow-y: auto;
+    background-color: rgb(62, 154, 229);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    margin: 40px auto;
+    font-size: large;
+}
+
+.modal-content a {
+    color: #ff2e2e;
+    text-decoration: none;
+    text-align: center;
+}
+
+.modal-content .contatti {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    max-width: 500px;
+    padding: 50px;
+    text-align: center;
+    background-color: white;
+    align-items: center;
+    margin: auto;/*lo mette al centro*/
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 10);
+}
+
+.contatti:hover {
+    transform: translateY(-10px);/*sollevamento quando si muove*/
+    
+}
+
+
+.close-modal {/*bottone per chiudere i modali*/
+    position: absolute;
+    right: 0;
+    top: 15px;
+    margin-right: 10px;
+    background-color: #ff2e2e;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    border: 2px solid #ff2e2e;
+    font-size: medium;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+.contenitore_map {
+    height: 400px;
+    margin: 20px auto;
+    width: 90%;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 45px;/*centrare la mappa*/
+    
+}
+
+.button-offcanvas {/*countries*/
+    position: absolute;
+    right: 0;/*posizionamento a destra*/
+    top: 15px;
+    margin-right: 10px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    background-color: #ff2e2e;
+    border: 2px solid #ff2e2e;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+}
+
+
+/*inizialmente nascosto e non influenza il layout della pagina*/
+.offcanvas-backdrop {
+    display: none;
+}
+
+.offcanvas { /*lista citta*/
+    position: fixed;/*non è condizionato dallo scrool*/
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 200px;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    display: none;
+    overflow-y: auto;
+}
+
+.offcanvas.show {
+    display: block;
+    right: 0;
+    z-index: 9999;
+
+}
+
+.offcanvas-body {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.offcanvas-body ul {
+    list-style-type: none;
+    /*leva i punti delle righe*/
+    padding-left: 0;
+    /*rimuove lo spazio a sinistra*/
+}
+
+.offcanvas-body li {
+    margin-bottom: 5px;
+    /*spazio sotto ogni elemento*/
+}
+
+.offcanvas-body strong {
+    color: #ff2e2e;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.offcanvas-body ul ul {
+    margin-top: 0;
+    padding-left: 15px;
+}
+
+.offcanvas-body ul ul li {
+    margin-bottom: 3px;
+}
+
+.offcanvas-body a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.offcanvas-body a:hover {
+    color: #0056b3;
+}
+
+.offcanvas-title {
+    font-size: larger;
+    color: #ff2e2e;
+    font-weight: bold;
+}
+
+.conte-me {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    font-size: medium;
+    font-weight: bold;
+}
+
+.card-me { /*card delle mia bio*/
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 10);
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin: 10px 0;
+
+}
+
+.card-me:hover {
+    transform: translateY(-10px);
+    /*sollevamento quando si muove*/
+}

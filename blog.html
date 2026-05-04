@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Blog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: rgb(255,94,94);
+            background: linear-gradient(145deg, rgba(255,94,94,1) 0%, rgba(252,176,69,1) 100%);
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #ff2e2e;
+        }
+
+        .navbar {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ff2e2e;
+            padding: 10px;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        .burger {
+            display: block;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: #ff2e2e;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .burger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .burger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .burger.active + .navbar {
+            display: flex;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .about-me h2, .blog-posts h2, .contact h2, .skills h2 {
+            color: #ff2e2e;
+            border-bottom: 2px solid #ff2e2e;
+            padding-bottom: 10px;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 250px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: #ff2e2e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+        }
+
+        .post {
+            margin-bottom: 20px;
+        }
+
+        .skills .skill-bar {
+            background: #ddd;
+            border-radius: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skills .skill-bar span {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            color: #fff;
+            text-align: right;
+            padding-right: 10px;
+            box-sizing: border-box;
+            background: #ff2e2e;
+            width: 0;
+            animation: fillBar 2s forwards;
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: var(--skill-level); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+            color: #ff2e2e;
+        }
+        .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    margin: 40px auto;
+}
+
+.close-modal {
+    background-color: #ff2e2e;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    background-color: #ff2e2e;
+    color: #fff;
+}
+    </style>
+</head>
+<body>
+    <header>
+        
+        <h1>Benvenuti nel Mio Blog</h1>
+        <div class="burger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav class="navbar">
+            <a href="#about-me" data-modal="about-me-modal">Chi Sono</a>
+            <a href="#cards" data-modal="cards-modal">Esperienze</a>
+            <a href="#skills" data-modal="skills-modal">Competenze</a>
+            <a href="#contact" data-modal="contact-modal">Contatti</a>
+        </nav>
+        
+    </header>
+    <!-- Modal per la sezione "Chi Sono" -->
+<div id="about-me-modal" class="modal">
+    <div class="modal-content">
+        <h2>Chi Sono</h2>
+        <p>Ciao! Mi chiamo [Il Tuo Nome] e questo è il mio blog personale dove condivido i miei pensieri, esperienze e passioni. Spero che troverai qualcosa di interessante qui!</p>
+        <button class="close-modal">Chiudi</button>
+    </div>
+</div>
+
+<!-- Modal per la sezione "Esperienze" -->
+<div id="cards-modal" class="modal">
+    <div class="modal-content">
+        <h2>Esperienze</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Esperienze</h3>
+                <p>Ho lavorato in vari settori, lavoro come Manager presso diverse casa chiuse, adesso aperte.</p>
+            </div>
+            <!-- Altri card -->
+        </div>
+        <button class="close-modal">Chiudi</button>
+    </div>
+</div>
+
+<!-- Modal per la sezione "Competenze" -->
+<div id="skills-modal" class="modal">
+    <div class="modal-content">
+        <h2>Competenze</h2>
+        <div class="skills">
+            <div class="skill-bar">
+                <span style="--skill-level: 90%;">HTML</span>
+            </div>
+            <!-- Altri skill-bar -->
+        </div>
+        <button class="close-modal">Chiudi</button>
+    </div>
+</div>
+
+<!-- Modal per la sezione "Contatti" -->
+<div id="contact-modal" class="modal">
+    <div class="modal-content">
+        <h2>Contatti</h2>
+        <p>Puoi contattarmi via email a: <a href="mailto:tuoemail@example.com">rebeccafebroniavalentil@gmaail.com</a></p>
+        <button class="close-modal">Chiudi</button>
+    </div>
+</div>
+
+    <footer>
+        <p>&copy; 2024 [Reb]. Progetto di Tecnologie Web.</p>
+    </footer>
+    
+    <script>
+        function toggleMenu() {
+            const burger = document.querySelector('.burger');
+            const navbar = document.querySelector('.navbar');
+            burger.classList.toggle('active');
+            navbar.classList.toggle('active');
+        }
+        const modals = document.querySelectorAll('.modal');
+const links = document.querySelectorAll('.navbar a');
+
+links.forEach((link) => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modalId = link.getAttribute('data-modal');
+        const modal = document.getElementById(modalId);
+        modal.style.display = 'block'; // Apri la finestra di dialogo
+    });
+});
+
+// Aggiungi un evento per chiudere la finestra di dialogo quando si clicca sul bottone "Chiudi"
+document.querySelectorAll('.close-modal').forEach((button) => {
+    button.addEventListener('click', () => {
+        const modal = button.closest('.modal');
+        modal.style.display = 'none'; // Chiudi la finestra di dialogo
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Card</title>
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 24px;
+            text-align: center;
+        }
+        .card a {
+            text-decoration: none;
+            color: #0073b1;
+            display: block;
+            margin: 10px 0;
+        }
+        .card a i {
+            margin-right: 8px;
+        }
+        .close-modal {
+            background-color: #ff5e5e;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            display: block;
+            margin: 20px auto 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Contacts</h2>
+    <div>
+        Click here to find my Contacts:
+        <br>
+        <a href="mailto:rebeccafebroniavalenti@gmail.com" target="_blank"><i class="fas fa-at"></i> My E-mail</a>
+        <a href="https://www.linkedin.com/in/rebecca-febronia-valenti-07238b253/?original_referer=https%3A%2F%2Fwww%2Egoogle%2Ecom%2F&originalSubdomain=it" target="_blank"><i class="fab fa-linkedin"></i> My LinkedIn</a>
+        <a href="https://www.facebook.com/rebecca.valenti.39" target="_blank"><i class="fab fa-facebook"></i> My Facebook</a>
+        <a href="https://www.instagram.com/valentirebecca/" target="_blank"><i class="fab fa-instagram"></i> My Instagram</a>
+    </div>
+    <button class="close-modal">&#x2715;</button>
+</div>
+
+<!-- Include FontAwesome for the icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

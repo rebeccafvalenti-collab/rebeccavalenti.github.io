@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="w3-row-padding">
+        <div class="w3-container w3-third">
+        <img src="./img_berlin/IMG_20220319_082056.jpg" style="width:100%" onclick="onClick(this)">
+        </div>
+        <div class="w3-container w3-third">
+        <img src="./img_berlin/IMG_20220319_082056.jpg" style="width:100%" onclick="onClick(this)">
+        </div>
+        <div class="w3-container w3-third">
+        <img src="./img_danzica/IMG_20220626_082601_BURST001_COVER.jpg" style="width:100%" onclick="onClick(this)">
+        </div>
+        </div>
+        <div id="box" class="w3-modal" onclick="this.style.display='none'">
+        <img class="w3-modal-content" id="image" style="width:100%">
+        </div>
+        <script>
+        function onClick(element) {
+        document.getElementById("image").src = element.src;
+        document.getElementById("box").style.display = "block";
+        }
+        </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sopot2222</title>
+    <style>
+    body {
+        background: rgb(63,155,251);
+        background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);
+    }
+    
+    
+    .container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-row-gap: 10px; /* Riduci lo spazio tra le righe della griglia */
+  gap: 10px; /* Riduci lo spazio tra le celle della griglia */
+  padding: 10px;
+}
+
+
+.item img {
+  width: 100%; /* Immagini che occupano tutta la larghezza della cella */
+  height: 100%; /* Immagini che occupano tutta l'altezza della cella */
+  object-fit: cover; /* Immagini che si adattano alla dimensione della cella */
+  max-width: 250px; /* Limita la larghezza massima delle immagini */
+  max-height: 250px; /* Limita l'altezza massima delle immagini */
+}
+  
+.item {
+  width: 250px; /* Riduci la larghezza delle celle */
+  height: 250px; /* Riduci l'altezza delle celle */
+  margin: 5px; /* Riduci lo spazio tra le celle */
+}
+    
+    .titolo {
+        font-family: "Arial", sans-serif;
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    
+    #box {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+    
+    .w3-modal-content {
+        border: solid 1px white;
+        margin: auto;
+        display: block;
+        width: 100%;
+        max-width: 450px;
+        background-color: #fefefe;
+        padding: 3px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        align-items: center;
+    }
+    
+    .modal-image {
+        width: 100%;
+        height: auto;
+        align-items: center;
+    }
+    
+    #box p {
+        margin-bottom: 10px;
+    }
+    
+    .w3-button {
+        background-color: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+    }
+    
+    .w3-button:hover {
+        color: #ccc;
+    }
+    
+
+    .info {
+    color: black;
+    font-family: sans-serif;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    
+}
+.polaroid-frame {
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #fff;
+    max-width: 350px;
+    margin: 50px;
+}
+    </style>
+</head>
+<body>
+    <div class="titolo">
+        <h1>Alla scoperta di Sopot</h1>
+    </div>
+    <div class="container">
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img7.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img2.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img3.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img4.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img5.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img6.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="polaroid-frame">
+                <img src="./img_sopot/img1.jpg.jpg" onclick="onClick(this)">
+                <div class="info">hiwdqjohieqwojèhipo</div>
+            </div>
+        </div>
+        <!-- Altri elementi .item -->
+    </div>
+    <div id="box" onclick="closeModal()">
+        <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+        <div class="w3-modal-content">
+            <img id="image" class="modal-image" src="" alt="">
+        </div>
+    </div>
+    <script>
+        function onClick(element) {
+            var modal = document.getElementById("box");
+            var modalImg = document.getElementById("image");
+            modal.style.display = "block";
+            modalImg.src = element.src;
+        }
+
+        function closeModal() {
+            document.getElementById("box").style.display = "none";
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>def</title>
+<style>
+/* Tuo CSS precedente */
+.w3-modal-content {
+    border: solid 1px white;
+    margin: auto;
+    display: block;
+    /* Modifica la larghezza del modal */
+    width: 50%;
+    /* Modifica la larghezza massima del modal */
+    max-width: 500px;
+    background-color: #fefefe;
+    padding: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+</style>
+</head>
+<body>
+
+
+
+<div class="titolo">
+    <h1>Alla scoperta di Torino</h1>
+</div>
+<div class="container">
+    <!-- Tuoi elementi .item -->
+</div>
+
+
+
+<div id="box" onclick="closeModal()">
+    <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+    <div class="w3-modal-content">
+        <img id="image" class="modal-image" src="" alt="">
+    </div>
+</div>
+
+<script>
+function onClick(element) {
+    var modal = document.getElementById("box");
+    var modalImg = document.getElementById("image");
+    modal.style.display = "block";
+    modalImg.src = element.src;
+}
+
+function closeModal() {
+    document.getElementById("box").style.display = "none";
+}
+</script>
+
+</body>
+</html>

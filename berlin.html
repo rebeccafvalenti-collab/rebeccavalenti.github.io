@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="citygallery.css">
+    <title>Berlin</title>
+</head>
+<body>
+    <div class="titolo">
+        <h1>Wandering Berlin with my Camera</h1>
+    </div>
+    <div class="container">
+        <!-- Elementi .item generati dinamicamente -->
+    </div>
+    <div id="box" onclick="closeModal()">
+        <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+        <div class="w3-modal-content">
+            <img id="image" class="modal-image" src="" alt="">
+        </div>
+    </div>
+    <script>
+        const imgFolder = './img_berlin/';
+        const files = ['img (1).jpg','img (2).jpg','img (3).jpg','img (4).jpg','img (5).jpg','img (6).jpg','img (11).jpg',
+        'img (8).jpg','img (9).jpg','img (15).jpg','img (12).jpg','img (14).jpg','img (10).jpg','img (16).jpg','img (17).jpg','img (18).jpg'];
+
+        function createItem(file) {
+            const item = document.createElement('div');
+            item.className = 'item';
+            const polaroidFrame = document.createElement('div');
+            polaroidFrame.className = 'polaroid-frame';
+            const img = document.createElement('img');
+            img.src = imgFolder + file;
+            img.alt = '';
+            img.addEventListener('click', function() {
+        var modal = document.getElementById("box");
+        var modalImg = document.getElementById("image");
+        modal.style.display = "block";
+        modalImg.src = this.src;
+    });
+            polaroidFrame.appendChild(img);
+            const info = document.createElement('div');
+            info.className = 'info';
+            info.textContent = 'Berlin, Germany 20/03/2022';
+            polaroidFrame.appendChild(info);
+            item.appendChild(polaroidFrame);
+            return item;
+        }
+
+        function onClick(element) {
+            var modal = document.getElementById("box");
+            var modalImg = document.getElementById("image");
+            modal.style.display = "block";
+            modalImg.src = element.src;
+        }
+
+        function closeModal() {
+            document.getElementById("box").style.display = "none";
+        }
+
+        const container = document.querySelector('.container');
+        files.forEach((file) => {
+            const item = createItem(file);
+            container.appendChild(item);
+        });
+    </script>
+</body>
+</html>

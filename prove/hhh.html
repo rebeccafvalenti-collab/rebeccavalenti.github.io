@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>non toccare il codice</title>
+<style>
+body{background: rgb(63,155,251);
+background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);}
+/*{background: rgb(131,58,180);
+ background: radial-gradient(circle, rgba(131,58,180,1) 0%, rgba(29,253,251,1) 50%, rgba(252,176,69,1) 100%);}     */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px;
+    
+}
+
+.item {
+    border: 1px solid white;
+    background-color: white;
+    text-align: center;
+    margin: 5px;
+    flex-basis: calc(22% - 10px);
+    /* Larghezza desiderata degli elementi con spazio tra le colonne */
+    max-width: 300px; /* Larghezza massima per i div item */
+}
+
+.item img {
+    max-width: 100%;
+    height: auto;
+}
+
+.titolo {
+    font-family: "Arial", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    /* Colore del testo */
+    text-align: center;
+    /* Centro il testo */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#box {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.w3-modal-content {
+    border: solid 1px white;
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    background-color: #fefefe;
+    padding: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+}
+
+#box p {
+    margin-bottom: 10px;
+}
+
+.w3-button {
+    background-color: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.w3-button:hover {
+    color: #ccc;
+}
+.info{
+    color:black;
+    font-family: sans-serif;
+    overflow: hidden;
+    height: 60px;
+    }
+</style>
+</head>
+<body>
+<div class="titolo">
+    <h1>Alla scoperta di Varsavia</h1>
+</div>
+<div class="container">
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_baltimore/IMG_20180729_171754.jpg" onclick="onClick(this)">
+            <div class="info"></div>
+        </div>
+       
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_baltimore/IMG_20180729_171948.jpg" onclick="onClick(this)">
+        </div>
+        <div>. scrivere non lo so Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id, ea! Consequuntur commodi dolorem nisi maiores, adipisci autem magni porro accusamus unde fuga laborum nihil aut repellat aspernatur animi culpa nulla? lo</div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_berlin/IMG_20220319_082056.jpg" onclick="onClick(this)">
+        </div>
+        <div>. scrivere non lo so</div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_aushichwit/IMG_20190321_155431.jpg" onclick="onClick(this)">
+        </div>
+        <div>. scrivere non lo so</div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_berlin/IMG_20220319_155158.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_danzica/IMG_20220626_120114.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_berlin/IMG_20220319_115940.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_cracovia/IMG_20190320_101014.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_lozs/IMG_20220306_095244.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_danzica/IMG_20220626_092231.jpg" onclick="onClick(this)">
+        </div>
+    </div>
+</div>
+
+<div id="box" onclick="closeModal()">
+    <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+    <div class="w3-modal-content">
+        <img id="image" class="modal-image" src="" alt="">
+    </div>
+</div>
+
+<script>
+function onClick(element) {
+    var modal = document.getElementById("box");
+    var modalImg = document.getElementById("image");
+    modal.style.display = "block";
+    modalImg.src = element.src;
+}
+
+function closeModal() {
+    document.getElementById("box").style.display = "none";
+}
+</script>
+</body>
+</html>

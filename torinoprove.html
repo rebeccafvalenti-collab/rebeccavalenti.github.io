@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>def</title>
+<style>
+body{background: rgb(63,155,251);
+background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(70,141,252,0.46262254901960786) 100%);}
+/* background: radial-gradient(circle, rgba(131,58,180,1) 0%, rgba(29,253,251,1) 50%, rgba(252,176,69,1) 100%);}     */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    flex: 200px; /*assente in hh*/
+    row-gap: 40px;
+}
+
+.item {
+    border: 16px solid white;
+    text-align: center;
+    background-color: white;
+    margin: 5px;
+    flex-basis: calc(22% - 10px);
+    /* Larghezza desiderata degli elementi con spazio tra le colonne */
+    max-width: 300px; /* Larghezza massima per i div item */
+    border-radius: 10px; /*assente in hh*/
+}
+
+.item img {
+    max-width: 100%;
+    height: auto;
+}
+
+.titolo {
+    font-family: "Arial", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    /* Colore del testo */
+    text-align: center;
+    /* Centro il testo */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#box {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.w3-modal-content {
+    border: solid 1px white;
+    margin: auto;
+    display: block;
+    width: 100%; /*100-80 in hh*/
+    max-width: 450px; /* 400 -700 in hh*/
+    background-color: #fefefe;
+    padding: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    align-items: center;  /*assente in hh*/
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+    align-items: center;
+}
+
+
+
+#box p {
+    margin-bottom: 10px;
+}
+
+.w3-button {
+    background-color: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.w3-button:hover {
+    color: #ccc;
+}
+.info{
+    color:black;
+    font-family: sans-serif;
+    height: 60px;
+    overflow: hidden;
+    
+    }
+
+img{ /*assente in hh*/
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+</style>
+</head>
+<body>
+<div class="titolo">
+    <h1>Alla scoperta di Torino</h1>
+</div>
+<div class="container">
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_130335.jpg" onclick="onClick(this)">
+            <div class="info">hiwdqjohieqwojèhipo</div>
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_153418.jpg" onclick="onClick(this)">
+            <div class="info"> <a href="https://it.wikipedia.org/wiki/Galleria_Subalpina">Galleria_Subalpina</a></div>
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_153426.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div><div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_153656.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div><div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_162500.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div><div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_162521.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div><div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_162521.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_163007.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div>
+    <div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_164435.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+    </div><div class="item">
+        <div class="w3-container w3-third">
+            <img src="./img_torino/IMG_20221203_164515.jpg" onclick="onClick(this)">
+            <div class="info">. scrivere non lo so Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nobis expedita tempore sequi laudantium totam alias dolores nesciunt itaque voluptatem ipsum? Molestias perferendis doloribus aliquid vitae nostrum totam iste tempore quibusdam?</div>
+        </div>
+        <div id="box" onclick="closeModal()">
+    <span class="w3-button" style="position: absolute; top: 10px; right: 10px;">&times;</span>
+    <div class="w3-modal-content">
+        <img id="image" class="modal-image" src="" alt="">
+    </div>
+
+<script>
+function onClick(element) {
+    var modal = document.getElementById("box");
+    var modalImg = document.getElementById("image");
+    modal.style.display = "block";
+    modalImg.src = element.src;
+}
+
+function closeModal() {
+    document.getElementById("box").style.display = "none";
+}
+</script>
+</body>
+</html>

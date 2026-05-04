@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Blog</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(62, 154, 229);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #ff2e2e;
+        }
+
+        .navbar {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #ff2e2e;
+            padding: 10px;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        .burger {
+            display: block;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: #ff2e2e;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .burger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .burger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .burger.active+.navbar {
+            display: flex;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-me h2,
+        .blog-posts h2,
+        .contact h2,
+        .skills h2 {
+            color: #ff2e2e;
+            border-bottom: 2px solid #ff2e2e;
+            padding-bottom: 10px;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 250px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            color: #ff2e2e;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+        }
+
+        .post {
+            margin-bottom: 20px;
+        }
+
+        .skills .skill-bar {
+            background: #ddd;
+            border-radius: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skills .skill-bar span {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            color: #fff;
+            text-align: right;
+            padding-right: 10px;
+            box-sizing: border-box;
+            background: #ff2e2e;
+            width: 0;
+            animation: fillBar 2s forwards;
+        }
+
+        .languages .language-bar {
+            background: #ddd;
+            border-radius: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .languages .language-bar span {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            color: #fff;
+            text-align: right;
+            padding-right: 10px;
+            box-sizing: border-box;
+            background: #ff2e2e;
+            width: 0;
+            animation: fillBar 2s forwards;
+        }
+
+        #skills-modal {
+            margin-bottom: 50px;
+
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: var(--skill-level);
+            }
+        }
+
+        footer {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        footer p {
+            margin: 0;
+            color: #ff2e2e;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            margin-bottom: 50px;
+        }
+
+        .modal-content {
+            max-height: 80vh;
+            /* Limita l'altezza del contenuto del modal */
+            overflow-y: auto;
+            /* Aggiunge uno scrolling verticale se il contenuto è troppo lungo */
+            background-color: rgb(95, 201, 109);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            margin: 40px auto;
+        }
+
+        .close-modal {
+            background-color: #ff2e2e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            background-color: #ff2e2e;
+            color: #fff;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+
+        .contenitore_map {
+            height: 400px;
+            margin: 20px auto;
+            width: 90%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to my Blog</h1>
+        <div class="burger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav class="navbar">
+            <a href="#about-me" data-modal="about-me-modal">My education</a>
+            <a href="#cards" data-modal="cards-modal"> My Experiences Abroad</a>
+            <a href="#skills" data-modal="skills-modal"> My Skills</a>
+            <a href="#contact" data-modal="contact-modal">My Contacts</a>
+        </nav>
+    </header>
+
+    <!-- Modal per la sezione "Chi Sono" -->
+    <div id="about-me-modal" class="modal">
+        <div class="modal-content">
+            <h2>My education</h2>
+            <div>Ciao! Mi chiamo [Il Tuo Nome] e sono un appassionato di viaggi e culture internazionali. Ho studiato
+                [specifica campo di studio] all'Università di [nome dell'università] e ho conseguito la laurea in [anno
+                di laurea]. Durante il mio percorso universitario, ho avuto l'opportunità di partecipare a programmi di
+                scambio che mi hanno permesso di vivere e studiare in diversi paesi.</div>
+            <button class="close-modal" onclick="closeModal('about-me-modal')">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- Modal per la sezione "I Miei Viaggi" -->
+    <div id="cards-modal" class="modal">
+        <div class="modal-content">
+            <h2>My Experiences Abroad</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Francia</h3>
+                    <p>Ho vissuto a Parigi per sei mesi dove ho studiato presso l'Università della Sorbona e ho avuto
+                        modo di migliorare il mio francese.</p>
+                </div>
+                <div class="card">
+                    <h3>Spagna</h3>
+                    <p>Durante un anno di scambio a Madrid, ho seguito corsi di letteratura spagnola e ho esplorato la
+                        ricca cultura del paese.</p>
+                </div>
+                <div class="card">
+                    <h3>Germania</h3>
+                    <p>Ho trascorso un semestre a Berlino, studiando ingegneria e imparando il tedesco. È stata
+                        un'esperienza formativa incredibile.</p>
+                </div>
+                <div class="card">
+                    <h3>Giappone</h3>
+                    <p>Vivere a Tokyo per un anno mi ha permesso di immergermi nella cultura giapponese e di apprendere
+                        la lingua in modo approfondito.</p>
+                </div>
+                <div class="card">
+                    <h3>Brasile</h3>
+                    <p>Ho trascorso sei mesi a Rio de Janeiro, dove ho studiato danza e ho appreso molto sulla cultura
+                        brasiliana.</p>
+                </div>
+            </div>
+            <button class="close-modal" onclick="closeModal('cards-modal')">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- Modal per la sezione "Competenze" -->
+    <div id="skills-modal" class="modal">
+        <div class="modal-content">
+            <h2>My Skills</h2>
+            <div class="skills">
+                <div class="skill-bar" style="--skill-level: 90%;">
+                    <span>HTML</span>
+                </div>
+                <div class="skill-bar" style="--skill-level: 85%;">
+                    <span>CSS</span>
+                </div>
+                <div class="skill-bar" style="--skill-level: 80%;">
+                    <span>JavaScript</span>
+                </div>
+                <div class="skill-bar" style="--skill-level: 70%;">
+                    <span>React</span>
+                </div>
+                <div class="skill-bar" style="--skill-level: 65%;">
+                    <span>Node.js</span>
+                </div>
+                <div class="languages">
+                    <h2>Languages</h2>
+                    <div class="language-bar" style="--skill-level: 100%;">
+                        <span>Italiano</span>
+                    </div>
+                    <div class="language-bar" style="--skill-level: 95%;">
+                        <span>English</span>
+                    </div>
+                    <div class="language-bar" style="--skill-level: 85%;">
+                        <span>Français</span>
+                    </div>
+                    <div class="language-bar" style="--skill-level: 75%;">
+                        <span>Español</span>
+                    </div>
+                    <div class="language-bar" style="--skill-level: 70%;">
+                        <span>Deutsch</span>
+                    </div>
+                </div>
+            </div>
+            <button class="close-modal" onclick="closeModal('skills-modal')">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- Modal per la sezione "Contatti" -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <h2>My Contacts</h2>
+            <p>Se desideri metterti in contatto con me, puoi trovarmi sui seguenti social media:</p>
+            <ul>
+                <li><a href="https://www.linkedin.com/in/tuo-profilo" target="_blank">LinkedIn</a></li>
+                <li><a href="https://twitter.com/tuo-profilo" target="_blank">Twitter</a></li>
+                <li><a href="https://github.com/tuo-profilo" target="_blank">GitHub</a></li>
+            </ul>
+            <p>Oppure puoi inviarmi un'email a: <a href="mailto:tuo-indirizzo-email">tuo-indirizzo-email</a></p>
+            <button class="close-modal" onclick="closeModal('contact-modal')">Chiudi</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1>Welcome to My Blog</h1>
+        <div class="contenitore_map">
+            <div id="map"></div>
+        </div>
+        <div id="about-me" class="about-me">
+            <h2>My education</h2>
+            <p>Ciao! Mi chiamo [Il Tuo Nome] e sono un appassionato di viaggi e culture internazionali. Ho studiato
+                [specifica campo di studio] all'Università di [nome dell'università] e ho conseguito la laurea in [anno
+                di laurea]. Durante il mio percorso universitario, ho avuto l'opportunità di partecipare a programmi di
+                scambio che mi hanno permesso di vivere e studiare in diversi paesi.</p>
+        </div>
+        <div id="cards" class="cards">
+            <h2>My Experiences Abroad</h2>
+            <div class="card">
+                <h3>Francia</h3>
+                <p>Ho vissuto a Parigi per sei mesi dove ho studiato presso l'Università della Sorbona e ho avuto modo di
+                    migliorare il mio francese.</p>
+            </div>
+            <div class="card">
+                <h3>Spagna</h3>
+                <p>Durante un anno di scambio a Madrid, ho seguito corsi di letteratura spagnola e ho esplorato la ricca
+                    cultura del paese.</p>
+            </div>
+            <div class="card">
+                <h3>Germania</h3>
+                <p>Ho trascorso un semestre a Berlino, studiando ingegneria e imparando il tedesco. È stata un'esperienza
+                    formativa incredibile.</p>
+            </div>
+            <div class="card">
+                <h3>Giappone</h3>
+                <p>Vivere a Tokyo per un anno mi ha permesso di immergermi nella cultura giapponese e di apprendere la
+                    lingua in modo approfondito.</p>
+            </div>
+            <div class="card">
+                <h3>Brasile</h3>
+                <p>Ho trascorso sei mesi a Rio de Janeiro, dove ho studiato danza e ho appreso molto sulla cultura
+                    brasiliana.</p>
+            </div>
+        </div>
+        <div id="skills" class="skills">
+            <h2>My Skills</h2>
+            <div class="skill-bar" style="--skill-level: 90%;">
+                <span>HTML</span>
+            </div>
+            <div class="skill-bar" style="--skill-level: 85%;">
+                <span>CSS</span>
+            </div>
+            <div class="skill-bar" style="--skill-level: 80%;">
+                <span>JavaScript</span>
+            </div>
+            <div class="skill-bar" style="--skill-level: 70%;">
+                <span>React</span>
+            </div>
+            <div class="skill-bar" style="--skill-level: 65%;">
+                <span>Node.js</span>
+            </div>
+            <div class="languages">
+                <h2>Languages</h2>
+                <div class="language-bar" style="--skill-level: 100%;">
+                    <span>Italiano</span>
+                </div>
+                <div class="language-bar" style="--skill-level: 95%;">
+                    <span>English</span>
+                </div>
+                <div class="language-bar" style="--skill-level: 85%;">
+                    <span>Français</span>
+                </div>
+                <div class="language-bar" style="--skill-level: 75%;">
+                    <span>Español</span>
+                </div>
+                <div class="language-bar" style="--skill-level: 70%;">
+                    <span>Deutsch</span>
+                </div>
+            </div>
+        </div>
+        <div id="contact" class="contact">
+            <h2>My Contacts</h2>
+            <p>Se desideri metterti in contatto con me, puoi trovarmi sui seguenti social media:</p>
+            <ul>
+                <li><a href="https://www.linkedin.com/in/tuo-profilo" target="_blank">LinkedIn</a></li>
+                <li><a href="https://twitter.com/tuo-profilo" target="_blank">Twitter</a></li>
+                <li><a href="https://github.com/tuo-profilo" target="_blank">GitHub</a></li>
+            </ul>
+            <p>Oppure puoi inviarmi un'email a: <a href="mailto:tuo-indirizzo-email">tuo-indirizzo-email</a></p>
+        </div>
+    </div>
+    <script>
+        // Funzione per aprire i modali
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        // Funzione per chiudere i modali
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

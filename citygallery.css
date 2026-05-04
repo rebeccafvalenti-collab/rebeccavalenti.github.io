@@ -1,0 +1,86 @@
+body {
+    background: rgb(63,155,251);
+    background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);
+}
+
+.container {
+    display: flex; /*utilizzo di flexblox*/
+    flex-wrap: wrap;/*permette di andare a capo in modo autonomo*/
+    justify-content: center;/*elementi centrati*/
+    gap: 20px;
+    padding: 20px;/*distanza contenuto dai bordi*/
+}
+
+.item img {
+    max-width: 100%;/*si adatta al contenitore*/
+    height: auto;/*mantiene le proporzioni originali*/
+    cursor: pointer;
+}
+
+
+.titolo h1 {/*titolo della pag*/
+    font-family:cursive;
+    font-size: 25px;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    box-shadow: 0 20px 40px rgba(105, 26, 26, 0.7);
+    display: block;
+    margin: 0 auto;/*centrato orizzontalmente*/
+    text-wrap: balance; /*adatta il testo*/
+}
+
+
+#box {/*spazio modale*/
+    display: none;/*non visibile nella pagina*/
+    position: fixed; /*rimane fisso anche si si scorre*/
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;/*intera larghezza della pagina*/
+    height: 100%;/*intera altezza */
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.w3-modal-content {/*contenuto modale*/
+    border: solid 1px white;
+    margin: auto;/*centra l'emento nel contenitore*/
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    background-color: #fefefe;
+    padding: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    align-items: center;
+}
+
+.modal-image {
+    width: 100%;/*utilizzare per mantenare le dim delle img*/
+    height: auto;
+    align-items: center;
+}
+
+#box p {
+    margin-bottom: 10px;
+}
+
+
+.info {
+    color: black;
+    font-weight: bold;
+    font-family: cursive;
+    
+}
+
+.polaroid-frame {
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #fff;
+    max-width: 270px;
+    box-shadow: 0 20px 40px rgba(105, 26, 26, 0.7);
+}
+
+

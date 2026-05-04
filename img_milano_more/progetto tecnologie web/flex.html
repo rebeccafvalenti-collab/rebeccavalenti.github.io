@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flex</title>
+    <style>
+        .container{
+            display: flex; 
+            /*flex-direction: column; /*facoltativo perchè gia display flex è in row per defuot
+            justify-content: space-around ;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 1em;*/
+        }
+        .img1{font-size: 1.5rem;}
+        .img2{flex-grow: 1;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="img1"><img src="./img_milano_more/IMG_20211203_160337.jpg" class="card-img-top img-fluid" alt="...">
+        </div>
+        <div class="img2"> <img src="./img_cracovia/IMG-20190321-WA0000.jpg"</div>
+        <div class="img3"> <img src="./img_baltimore/20180729_080518_0.jpg"</div>
+    </div>
+</body>
+</html>

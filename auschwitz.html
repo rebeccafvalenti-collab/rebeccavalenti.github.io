@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auschwitz</title>
+    <style>
+        body {
+            background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);
+        }
+        
+        .container {
+            display: flex; /*utilizzo di flexblox*/
+            flex-wrap: wrap; /*permette di andare a capo in modo autonomo*/
+            justify-content: center; /*elementi centrati*/
+            gap: 20px; /*spazio tra gli elementi*/
+            padding: 20px; /*distanza contenuto dai borsi*/
+        }
+        
+        .item img {
+            max-width: 100%; /*si adatta al contenitore*/
+            height: auto;    /*mantiene le proporzioni originali*/
+            cursor: pointer;
+        }
+        
+        .titolo h1 { /*titolo della pag*/
+            font-family: cursive;
+            font-size: 25px;
+            font-weight: bold;
+            color: black;
+            text-align: center;
+            padding: 5px 0;
+            box-shadow: 0 20px 40px rgba(105, 26, 26, 0.7);
+            margin: 0 auto; /*centrato orizzontalmente*/
+        }
+        
+        #box { /*spazio modale*/
+            display: none; /*non visibile nella pagina*/
+            position: fixed; /*rimane fisso anche si si scorre*/
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%; /*intera larghezza della pagina*/
+            height: 100%;/*intera altezza */
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .w3-modal-content { /*contenuto modale*/
+            border: solid 1px white;
+            margin: auto; /*centra l'emento nel contenitore*/
+            width: 100%;
+            max-width: 500px;
+            background-color: #fefefe;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        
+        .modal-image { 
+            width: 100%; /*utilizzare per mantenare le dim delle img*/
+            height: 100%;
+        }
+        
+
+        
+        .info {
+            color: black;
+            font-weight: bold;
+            font-family: cursive;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .polaroid-frame {
+            border: 1px solid #ccc;
+            padding: 10px; /*spazio bianco*/
+            background-color: #fff;
+            max-width: 270px;
+            box-shadow: 0 20px 40px rgba(105, 26, 26, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="titolo">
+        <h1>Wandering Auschwitz with my Camera</h1>
+    </div>
+    <div class="container">
+        <!-- Elementi .item generati dinamicamente -->
+    </div>
+    <div id="box" onclick="closeModal()">
+        <div class="w3-modal-content">
+            <img id="image" class="modal-image" src="" alt="">
+        </div>
+    </div>
+    <script>
+        // definire la cartella da dove prendere le img e le img 
+        const imgFolder = './img_aushichwit/';
+        const files = ['img (1).jpg','img (2).jpg','img (3).jpg','img (4).jpg','img (5).jpg','img (6).jpg','img (7).jpg',
+        'img (8).jpg','img (9).jpg','img (10).jpg','img (11).jpg','img (12).jpg','img (13).jpg','img (14).jpg'];
+
+        //con la funzione createItem creo tutti gli elementi delle pagin
+        //prima creo  div con class l'item    
+        function createItem(file) {
+            const item = document.createElement('div');
+            item.className = 'item';
+        //poi creo un altro div con class polaroid 
+            const polaroidFrame = document.createElement('div');
+            polaroidFrame.className = 'polaroid-frame';
+        //poi creo un elemento img, specifico dove andare a prendere l'img    
+            const img = document.createElement('img');
+            img.src = imgFolder + file;
+            img.alt = '';
+        //aggiungi img al contenitore
+            polaroidFrame.appendChild(img);
+        //creare l'elemento div con class info
+            const info = document.createElement('div');
+            info.className = 'info';
+        //imposto il contenuto    
+            info.textContent = 'Aushichwitz, Poland 21/03/2019';
+        //inserisco info nella le info nella polaroid    
+            polaroidFrame.appendChild(info);
+        //inserisco la polaroid in item    
+            item.appendChild(polaroidFrame);
+        //gestisco l'evento click della img     
+            img.addEventListener('click', function() {
+        //quando si clicca si apre l'evento box+img con display block per rendero visibile        
+                var modal = document.getElementById("box");
+                var modalImg = document.getElementById("image");
+                modal.style.display = "block";
+        //impostare la src dell'img
+                modalImg.src = this.src;
+            });
+        
+            return item;
+        }
+
+        //funzione che chiude il modale impostando il display none per nasconderlo
+        function closeModal() {
+            document.getElementById("box").style.display = "none";
+        }
+
+        //selezione l'elemento cointainer 
+        const container = document.querySelector('.container');
+        //per ogni files crea un item e aggiunge item al container 
+        files.forEach((file) => {
+            const item = createItem(file);
+            container.appendChild(item);
+        });
+    </script>
+</body>
+</html>

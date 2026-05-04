@@ -1,0 +1,103 @@
+body{background: rgb(63,155,251);
+background: radial-gradient(circle, rgba(63,155,251,1) 0%, rgba(252,70,171,0.06766456582633051) 100%);}
+/* background: radial-gradient(circle, rgba(131,58,180,1) 0%, rgba(29,253,251,1) 50%, rgba(252,176,69,1) 100%);}     */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+   /*  flex: 200px; assente in hh */
+   padding: 20px;
+    display: inline-block;
+}
+
+.item {
+    border: 10px solid white;
+    text-align: center;
+    background-color: white;
+    margin: 5px;
+    flex-basis: calc(25% - 40px);
+    /* Larghezza desiderata degli elementi con spazio tra le colonne */
+    max-width: 300px; /* Larghezza massima per i div item */
+    /* border-radius: 10px; assente in hh */
+    display: inline-block;
+}
+
+.item img {
+    max-width: 100%;
+    height: auto;
+}
+
+.titolo {
+    font-family: "Arial", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    /* Colore del testo */
+    text-align: center;
+    /* Centro il testo */
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+#box {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.w3-modal-content {
+    border: solid 1px white;
+    margin: auto;
+    display: block;
+    width: 100%; /*100-80 in hh*/
+    max-width: 500px; /* 400 -700 in hh*/
+    background-color: #fefefe;
+    padding: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    align-items: center;  /*assente in hh*/
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+    align-items: center;
+}
+
+
+
+#box p {
+    margin-bottom: 10px;
+}
+
+.w3-button {
+    background-color: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.w3-button:hover {
+    color: #ccc;
+}
+.info{
+    color:black;
+    font-family: sans-serif;
+    height: 60px;
+    overflow: hidden;
+    display: inline-block;
+    
+    }
+
+img{ /*assente in hh
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;*/
+}

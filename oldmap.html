@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+</head>
+<!-- Make sure you put this AFTER Leaflet's CSS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+crossorigin=""></script>
+<style> 
+    #map { 
+    height: 500px;
+    border-radius:100%; 
+    background-size: cover;
+    background-size: contain;
+
+     }
+    .titolo{font-family: "Arial", sans-serif;
+          font-size: 36px;
+          font-weight: bold;
+          color: rgb(50, 50, 80); /* Colore del testo */
+          text-align: center; /* Centro il testo */
+          padding-top: 10px;
+          padding-bottom:10px ;
+          
+        text-shadow: 2px 2px 0 #4074b5, 2px -2px 0 #4074b5, -2px 2px 0 #4074b5, -2px -2px 0 #4074b5, 2px 0px 0 #4074b5, 0px 2px 0 #4074b5, -2px 0px 0 #4074b5, 0px -2px 0 #4074b5;
+            color: #FFFFFF;
+    }
+
+
+
+
+        
+    body{
+       /* background: url(./img_varsavio/background-2424150_1280.jpg);*/
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background: rgb(2,0,36);
+        background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);}
+
+</style>
+<body>
+    <div class="titolo">LA MIA MAPPA</div>
+    <div id="map"></div>
+    <script>
+    
+    /*Qui stai creando una mappa e assegnandola a una variabile chiamata map. L.map('map') crea una mappa all'interno dell'elemento HTML con l'ID 'map'.*/
+    var map = L.map('map').setView([40.41379230366006, -3.6912253563358743], 3,2) /*setView([51.505, -0.09], 13) imposta la vista iniziale della mappa a una latitudine e longitudine specificate (51.505, -0.09) e un livello di zoom di 19.*/
+    /*Qui stai aggiungendo uno strato di piastrelle (tiles) alla tua mappa. Le piastrelle sono immagini raster (come le immagini di Google Maps) che compongono la mappa. In questo caso, stai utilizzando le piastrelle di OpenStreetMap tramite il URL fornito. attribution specifica l'attribuzione che devi fornire per utilizzare le piastrelle, come richiesto dalle condizioni di utilizzo di OpenStreetMap. Infine, addTo(map) aggiunge questo layer alla mappa map.*/
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  /* attribution specifica l'attribuzione che devi fornire per utilizzare le piastrelle, come richiesto dalle condizioni di utilizzo di OpenStreetMap. Infine, addTo(map) aggiunge questo layer alla mappa map.*/
+  attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map); /*Infine, addTo(map) aggiunge questo layer alla mappa map.*/
+
+var circle = L.circle([52.2316358438517, 21.01307969218072], {
+    color: 'red',
+    fillColor: '#f03',
+    fillOpacity: 0.5,
+    radius: 2000
+}).addTo(map);
+circle.bindPopup("I am a circle.");
+
+
+
+/*Questo codice aggiunge un marker alla tua mappa. Il marker è posizionato alle coordinate specificate [51.5, -0.09] (latitudine, longitudine) e viene aggiunto alla mappa map*/
+marker = L.marker([52.2316358438517, 21.01307969218072]).addTo(map); /*Varsavia*/
+marker.bindPopup("<img src=./img_varsavio/IMG_20230502_120329.jpg style=\"width:200px;height:auto;\"><br><a href=\"varsavia.html\"><b>Varsavia</b></a> "); /*Questo metodo bindPopup lega una finestra di popup al marker. Quando si fa clic sul marker sulla mappa, questa finestra di popup verrà visualizzata. Il testo 'A pretty CSS popup.<br> Easily customizable.' viene visualizzato all'interno del popup. Puoi personalizzare questo testo come preferisci.*/
+marker = L.marker([41.8976876365334, 12.485170770848718]).addTo(map); /*Roma*/
+marker.bindPopup("<a href=\"\">ROMA</a>");
+marker = L.marker([40.71679690592448, -74.00995581343598]).addTo(map); /*New York*/
+marker.bindPopup("<a href=\"\">NEW YOK</a>");
+marker = L.marker([60.17265394145689, 24.95135003348366]).addTo(map);
+marker.bindPopup("<a href=\"\">HELSINK</a>"); /*Helsinki*/
+marker = L.marker([40.41379230366006, -3.6912253563358743]).addTo(map); /*Madrid*/
+marker.bindPopup("<a href=\"\">MADRID</a>");
+marker = L.marker([59.44186474775398, 24.740968222218502]).addTo(map) /*Tallin*/
+marker.addTo(map).bindPopup("<a href=\"\">TALLIN:</a>");
+marker = L.marker([39.468653407023425, -0.38624652146341837]).addTo(map) /*Valencia*/
+marker.addTo(map).bindPopup("<a href=\"\">VALENCIA</a>");
+marker = L.marker([45.463667285145426, 9.189058273651604]).addTo(map) /*Milano*/
+marker.addTo(map).bindPopup("<a href=\"milano.html\">MILANO</a>");
+marker = L.marker([45.0693532776594, 7.681424034393729]).addTo(map) /*Torino*/
+marker.addTo(map).bindPopup("<a href=\"torino.html\"><b>Torino</b></a>");
+marker = L.marker([52.52059199662903, 13.39172388176558]).addTo(map) /*Berlin*/
+marker.addTo(map).bindPopup("<a href=\"\">BERLINO</a>");
+marker = L.marker([54.34931301338572, 18.651302630447105]).addTo(map) /*Danzica*/
+marker.addTo(map).bindPopup("<a href=\"\">DANZICA</a>");
+marker = L.marker([54.44153813840326, 18.558966444734576]).addTo(map) /*Sopot*/
+marker.addTo(map).bindPopup("<a href=\"nuovobox.html\">SOPOT</a>");
+marker = L.marker([52.409308583064735, 16.931160243989627]).addTo(map) /*Poznan*/
+marker.addTo(map).bindPopup("<a href=\"\">POZNAN</a>");
+marker = L.marker([51.761867658012484, 19.443997493589112]).addTo(map) /*Łódź*/
+marker.addTo(map).bindPopup("<a href=\"\">Łódź</a>");
+marker = L.marker([50.061331566868134, 19.944354297470575]).addTo(map) /*Cracovia*/
+marker.addTo(map).bindPopup("<a href=\"\">CRACOVIA</a>");
+marker = L.marker([50.03030236217889, 19.210173078041613]).addTo(map) /*Auschwitz*/
+marker.addTo(map).bindPopup("<a href=\"\">AUSCHWITZ</a>");
+marker = L.marker([58.377625494416336, 26.73048202339061]).addTo(map) /*Tartu*/
+marker.addTo(map).bindPopup("<a href=\"\">TARTU</a>");
+marker = L.marker([39.95555229267592, -75.17640900435866]).addTo(map) /*Philadelphia*/
+marker.addTo(map).bindPopup("<a href=\"\">PHILADELPHIA</a>");
+marker = L.marker([38.90577583929659, -77.04786558251334]).addTo(map) /*Washington*/
+marker.addTo(map).bindPopup("<a href=\"\">WASHINGTON</a>");
+marker = L.marker([45.44454867691633, 12.321357574905234]).addTo(map) /*Venezia*/
+marker.addTo(map).bindPopup("<a href=\"\">VENEZIA</a>");
+marker = L.marker([43.77075616562215, 11.248517264183862]).addTo(map) /*Firenze*/
+marker.addTo(map).bindPopup("<a href=\"\">FIRENZE</a>");
+marker = L.marker([43.722252710149185, 10.400355391414411]).addTo(map) /*Pisa*/
+marker.addTo(map).bindPopup("<a href=\"\">PISA</a>");
+marker = L.marker([43.54823016495974, 10.308800657799852]).addTo(map) /*Livorno*/
+marker.addTo(map).bindPopup("<a href=\"\">LIVORNO</a>");
+marker = L.marker([45.81729806468677, 15.977395931811014]).addTo(map) /*Zagabria*/
+marker.addTo(map).bindPopup("<a href=\"\">ZAGABRIA</a>");
+marker = L.marker([44.881194023810956, 15.621353368029522]).addTo(map) /*Pletvice*/
+marker.addTo(map).bindPopup("<a href=\"\">PLETVICE</a>");
+marker = L.marker([43.31815190280008, -1.9852135444928418]).addTo(map) /*San Sebastian*/
+marker.addTo(map).bindPopup("<a href=\"\">SAN SEBASTIAN</a>");
+</script>
+    <img src="" alt="">
+</body>
+</html>
